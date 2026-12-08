@@ -4,11 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Mohammed Safaf, Senior Full-Stack Engineer and Team Lead building HR, ERP and workflow systems for enterprises.">
+  <meta name="theme-color" content="#07070a">
   <title>Mohammed Safaf | Senior Full-Stack Engineer</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Decorative page background and scroll progress bar -->
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Header and navigation -->
   <header class="site-header">
@@ -34,30 +39,66 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="home">
+      <!-- Animated background: grid, gradient orbs, particles and shapes -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="parallax-layer" data-depth="-25">
+          <span class="orb orb-1"></span>
+          <span class="orb orb-2"></span>
+          <span class="orb orb-3"></span>
+        </div>
+        <canvas class="particles"></canvas>
+        <div class="parallax-layer" data-depth="-50">
+          <span class="shape shape-ring"></span>
+          <span class="shape shape-square"></span>
+          <span class="shape shape-triangle"></span>
+          <span class="shape shape-plus"></span>
+        </div>
+      </div>
+
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow">Hello, I'm</p>
-          <h1 class="hero-title">Mohammed Safaf</h1>
-          <p class="hero-role">Senior Full-Stack Engineer &amp; Team Lead</p>
-          <p class="hero-tagline">
+          <p class="eyebrow hero-anim" style="--delay: 0.1s">
+            <span class="eyebrow-dot"></span>Hello, I'm
+          </p>
+          <h1 class="hero-title">
+            <span class="word-mask"><span class="word" style="--i: 0">Mohammed</span></span>
+            <span class="word-mask"><span class="word word-accent" style="--i: 1">Safaf</span></span>
+          </h1>
+          <p class="hero-role hero-anim" style="--delay: 0.6s">Senior Full-Stack Engineer &amp; Team Lead</p>
+          <p class="hero-tagline hero-anim" style="--delay: 0.75s">
             I build HR, ERP and workflow systems for enterprises with ASP.NET Core,
             Laravel, Django and React. Based in Saudi Arabia.
           </p>
-          <div class="hero-actions">
-            <a class="btn" href="#experience">View Experience</a>
-            <a class="btn btn-outline" href="#contact">Contact Me</a>
+          <div class="hero-actions hero-anim" style="--delay: 0.9s">
+            <a class="btn btn-primary" href="#experience" data-magnetic>View Experience</a>
+            <a class="btn btn-outline" href="#contact" data-magnetic>Contact Me</a>
           </div>
         </div>
-        <img class="hero-avatar" src="images/profile.jpg" alt="Portrait of Mohammed Safaf smiling" width="400" height="400">
+
+        <div class="avatar-wrap" data-depth="12">
+          <div class="avatar-glow" aria-hidden="true"></div>
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <div class="avatar-frame">
+            <img class="hero-avatar" src="images/profile.jpg" alt="Portrait of Mohammed Safaf smiling" width="400" height="400">
+          </div>
+          <p class="hero-chip chip-top"><strong>6+</strong> years building software</p>
+          <p class="hero-chip chip-bottom">Team Lead · KSA</p>
+        </div>
       </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to the About section"><span></span></a>
     </section>
 
     <!-- About -->
-    <section class="section reveal" id="about">
+    <section class="section" id="about">
       <div class="container">
-        <h2 class="section-title">About Me</h2>
+        <header class="section-header reveal">
+          <p class="section-eyebrow">01 · About</p>
+          <h2 class="section-title">About Me</h2>
+        </header>
         <div class="about-grid">
-          <div class="about-text">
+          <div class="about-text reveal">
             <p>
               I'm a multidisciplinary software engineer who enjoys building reliable,
               scalable systems that make businesses run better. I work across the full
@@ -73,7 +114,7 @@
               GCP and CI/CD.
             </p>
           </div>
-          <ul class="stats">
+          <ul class="stats" data-stagger>
             <li class="card stat">
               <span class="stat-number">6+</span>
               <span class="stat-label">Years of experience</span>
@@ -92,10 +133,13 @@
     </section>
 
     <!-- Experience -->
-    <section class="section section-alt reveal" id="experience">
+    <section class="section section-alt" id="experience">
       <div class="container">
-        <h2 class="section-title">Experience</h2>
-        <ol class="timeline">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">02 · Career</p>
+          <h2 class="section-title">Experience</h2>
+        </header>
+        <ol class="timeline" data-stagger>
           <li class="card timeline-item">
             <div class="timeline-header">
               <h3>Senior Software Engineer &amp; Team Lead</h3>
@@ -179,11 +223,14 @@
     </section>
 
     <!-- Skills -->
-    <section class="section reveal" id="skills">
+    <section class="section" id="skills">
       <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <ul class="skills-grid">
-          <li class="card skill">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">03 · Toolkit</p>
+          <h2 class="section-title">Skills</h2>
+        </header>
+        <ul class="skills-grid" data-stagger>
+          <li class="card skill" data-tilt>
             <h3>Back End</h3>
             <ul class="tags">
               <li>ASP.NET Core</li>
@@ -194,7 +241,7 @@
               <li>REST APIs</li>
             </ul>
           </li>
-          <li class="card skill">
+          <li class="card skill" data-tilt>
             <h3>Front End</h3>
             <ul class="tags">
               <li>React</li>
@@ -205,7 +252,7 @@
               <li>jQuery</li>
             </ul>
           </li>
-          <li class="card skill">
+          <li class="card skill" data-tilt>
             <h3>Mobile</h3>
             <ul class="tags">
               <li>React Native</li>
@@ -213,7 +260,7 @@
               <li>Firebase</li>
             </ul>
           </li>
-          <li class="card skill">
+          <li class="card skill" data-tilt>
             <h3>Databases</h3>
             <ul class="tags">
               <li>PostgreSQL</li>
@@ -222,7 +269,7 @@
               <li>SQL</li>
             </ul>
           </li>
-          <li class="card skill">
+          <li class="card skill" data-tilt>
             <h3>Cloud &amp; DevOps</h3>
             <ul class="tags">
               <li>Docker</li>
@@ -232,7 +279,7 @@
               <li>Linux</li>
             </ul>
           </li>
-          <li class="card skill">
+          <li class="card skill" data-tilt>
             <h3>Microsoft Power Platform</h3>
             <ul class="tags">
               <li>Power Apps</li>
@@ -246,11 +293,14 @@
     </section>
 
     <!-- Projects -->
-    <section class="section section-alt reveal" id="projects">
+    <section class="section section-alt" id="projects">
       <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="projects-grid">
-          <article class="card project">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">04 · Work</p>
+          <h2 class="section-title">Projects</h2>
+        </header>
+        <div class="projects-grid" data-stagger>
+          <article class="card project" data-tilt>
             <div class="project-thumb thumb-one" aria-hidden="true"></div>
             <div class="project-body">
               <h3>Enterprise HR &amp; ERP Systems</h3>
@@ -264,7 +314,7 @@
             </div>
           </article>
 
-          <article class="card project">
+          <article class="card project" data-tilt>
             <div class="project-thumb thumb-two" aria-hidden="true"></div>
             <div class="project-body">
               <h3>Talk Chart Mobile App</h3>
@@ -277,7 +327,7 @@
             </div>
           </article>
 
-          <article class="card project">
+          <article class="card project" data-tilt>
             <div class="project-thumb thumb-three" aria-hidden="true"></div>
             <div class="project-body">
               <h3>Automatic Code Generator</h3>
@@ -293,10 +343,13 @@
     </section>
 
     <!-- Education -->
-    <section class="section reveal" id="education">
+    <section class="section" id="education">
       <div class="container">
-        <h2 class="section-title">Education</h2>
-        <ol class="timeline">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">05 · Learning</p>
+          <h2 class="section-title">Education</h2>
+        </header>
+        <ol class="timeline" data-stagger>
           <li class="card timeline-item">
             <div class="timeline-header">
               <h3>BE, Computer Science &amp; Engineering</h3>
@@ -310,14 +363,17 @@
     </section>
 
     <!-- Contact -->
-    <section class="section section-alt reveal" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="container contact-inner">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="contact-intro">
-          Have a project in mind or just want to say hello? Send me a message.
-        </p>
+        <header class="section-header reveal">
+          <p class="section-eyebrow">06 · Contact</p>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="contact-intro">
+            Have a project in mind or just want to say hello? Send me a message.
+          </p>
+        </header>
 
-        <form class="card contact-form" id="contact-form" novalidate>
+        <form class="card contact-form reveal" id="contact-form" novalidate>
           <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" autocomplete="name" required>
@@ -330,7 +386,7 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="5" required></textarea>
           </div>
-          <button class="btn" type="submit">Send Message</button>
+          <button class="btn btn-primary" type="submit">Send Message</button>
           <p class="form-status" id="form-status" aria-live="polite"></p>
         </form>
       </div>
