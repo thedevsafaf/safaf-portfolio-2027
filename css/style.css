@@ -172,6 +172,16 @@ img {
   top: var(--space-sm);
 }
 
+/* Hidden visually but still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Sections, with a glowing divider line that draws in on scroll */
 .section {
   position: relative;
@@ -255,7 +265,8 @@ img {
 .stat:hover,
 .timeline-item:hover,
 .skill:hover,
-.project:hover {
+.project:hover,
+.cert:hover {
   transform: translateY(-6px);
   border-color: rgba(129, 140, 248, 0.35);
   box-shadow: var(--shadow-glow);
@@ -1038,6 +1049,147 @@ img {
 }
 
 /* ==========================================================================
+   Licenses and certifications
+   ========================================================================== */
+/* Issuer filter buttons */
+.cert-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.filter-btn.is-active {
+  color: #fff;
+  background: rgba(129, 140, 248, 0.16);
+  border-color: rgba(129, 140, 248, 0.5);
+  box-shadow: 0 0 20px -6px rgba(129, 140, 248, 0.6);
+}
+
+.filter-count {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.filter-btn.is-active .filter-count {
+  color: #c7d2fe;
+}
+
+/* Certificate cards */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-sm);
+}
+
+.cert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md) 1.25rem;
+}
+
+.cert[hidden] {
+  display: none;
+}
+
+/* Issuer badge with initials */
+.cert-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+}
+
+.badge-infosys {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+.badge-sololearn {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+
+.badge-coursera {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.badge-freecodecamp {
+  font-size: 0.7rem;
+  background: linear-gradient(135deg, #3f3f46, #18181b);
+}
+
+.badge-bt {
+  background: linear-gradient(135deg, #a855f7, #6d28d9);
+}
+
+.cert-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cert-body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cert-meta,
+.cert-id {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.cert-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+.cert-flag {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-success);
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
    12. Contact
    ========================================================================== */
 .contact-inner {
@@ -1193,13 +1345,14 @@ img {
 [data-stagger].is-visible > * {
   opacity: 1;
   animation: card-in 0.9s var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 110ms);
+  /* Cap the delay so long lists don't keep the user waiting */
+  animation-delay: calc(min(var(--i, 0), 8) * 110ms);
 }
 
 /* Project artwork sharpens into view after its card */
 [data-stagger].is-visible .project-thumb::before {
   animation: image-reveal 1.4s var(--ease-out) backwards;
-  animation-delay: calc(var(--i, 0) * 110ms + 0.15s);
+  animation-delay: calc(min(var(--i, 0), 8) * 110ms + 0.15s);
 }
 
 /* ==========================================================================

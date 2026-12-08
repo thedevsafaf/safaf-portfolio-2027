@@ -343,6 +343,58 @@ function setupParticles() {
 }
 
 // ==========================================================================
+// Certifications: filter the cards by issuer
+// ==========================================================================
+function matchesFilter(cert, filter) {
+  return filter === "all" || cert.dataset.issuer === filter;
+}
+
+// Shows matching cards, hides the rest, and returns how many are shown
+function filterCertifications(certs, filter) {
+  let visibleCount = 0;
+
+  certs.forEach(function (cert) {
+    const isMatch = matchesFilter(cert, filter);
+    cert.hidden = !isMatch;
+
+    // Re-number visible cards so they animate in one after another
+    if (isMatch) {
+      cert.style.setProperty("--i", visibleCount);
+      visibleCount++;
+    }
+  });
+
+  return visibleCount;
+}
+
+function setupCertificationFilters() {
+  const buttons = document.querySelectorAll(".filter-btn");
+  const certs = document.querySelectorAll(".cert");
+  const status = document.getElementById("cert-status");
+
+  buttons.forEach(function (button) {
+    const filter = button.dataset.filter;
+
+    // Show how many certificates each button matches
+    const count = Array.from(certs).filter(function (cert) {
+      return matchesFilter(cert, filter);
+    }).length;
+    button.querySelector(".filter-count").textContent = count;
+
+    button.addEventListener("click", function () {
+      buttons.forEach(function (otherButton) {
+        const isActive = otherButton === button;
+        otherButton.classList.toggle("is-active", isActive);
+        otherButton.setAttribute("aria-pressed", isActive);
+      });
+
+      const shown = filterCertifications(certs, filter);
+      status.textContent = "Showing " + shown + " certifications";
+    });
+  });
+}
+
+// ==========================================================================
 // Contact form
 // ==========================================================================
 function isValidEmail(email) {
@@ -412,6 +464,7 @@ document.addEventListener("DOMContentLoaded", function () {
   highlightActiveLink();
   revealOnScroll();
   setupScrollEffects();
+  setupCertificationFilters();
   contactForm.addEventListener("submit", handleFormSubmit);
   setCurrentYear();
 
